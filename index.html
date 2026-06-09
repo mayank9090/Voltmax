@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport Fix for mobile stability -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Voltmax Electricals | Complete Home Electrical Solutions</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: #001f3f;
+            overflow-x: hidden;
+        }
+        .electric-heading {
+            font-family: 'Orbitron', sans-serif;
+        }
+        /* Premium Glassmorphism (Updated for White Theme) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #001f3f;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Hover Effects */
+        .glass-card:hover {
+            border-color: #00d4ff;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        .neon-glow-btn {
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 222, 0, 0.4);
+        }
+        .neon-glow-btn:hover {
+            box-shadow: 0 0 25px rgba(255, 222, 0, 0.8);
+            transform: scale(1.03);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffffff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #001f3f;
+            border-radius: 4px;
+        }
+
+        /* FIXED LOCK: Prevents all inputs and the textarea from shifting/resizing */
+        input, select, textarea {
+            font-size: 16px !important; 
+            touch-action: manipulation;
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            background: #f8f9fa !important;
+            border: 1px solid #001f3f !important;
+            color: #001f3f !important;
+        }
+
+        textarea {
+            resize: none !important; /* Locks the textarea from being resized */
+            overflow-y: auto;        /* Adds internal scroll if text is long */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header / Navbar -->
+    <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#001f3f]/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <!-- Aapka Logo Wapas aa gaya hai -->
+                <img src="https://i.postimg.cc/SQP6tWHb/1000402308-removebg-preview.png" alt="Voltmax" class="h-12 w-auto object-contain">
+                <span class="electric-heading text-2xl font-bold tracking-wider text-[#001f3f]">VOLTMAX</span>
+            </div>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
+                <a href="#home" class="text-[#001f3f] hover:text-[#00d4ff] transition-colors">Home</a>
+                <a href="#services" class="text-[#001f3f] hover:text-[#00d4ff] transition-colors">Our Services</a>
+                <a href="#about" class="text-[#001f3f] hover:text-[#00d4ff] transition-colors">About Us</a>
+                <a href="#contact" class="text-[#001f3f] hover:text-[#00d4ff] transition-colors">Contact</a>
+            </nav>
+
+            <div class="hidden md:flex">
+                <a href="tel:+917846986313" class="bg-[#ffde00] text-[#001f3f] font-bold px-5 py-2.5 rounded-lg neon-glow-btn text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-phone"></i> Contact Us
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-[#001f3f] hover:text-[#00d4ff] focus:outline-none">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-[#001f3f]/10 px-4 pt-2 pb-6 space-y-4">
+            <a href="#home" class="block text-[#001f3f] py-2 font-medium">Home</a>
+            <a href="#services" class="block text-[#001f3f] hover:text-[#00d4ff] py-2 font-medium">Our Services</a>
+            <a href="#about" class="block text-[#001f3f] hover:text-[#00d4ff] py-2 font-medium">About Us</a>
+            <a href="#contact" class="block text-[#001f3f] hover:text-[#00d4ff] py-2 font-medium">Contact</a>
+            <a href="tel:+917846986313" class="w-full text-center block bg-[#ffde00] text-[#001f3f] font-bold px-5 py-2.5 rounded-lg">
+                <i class="fa-solid fa-phone"></i> Contact Us
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden flex items-center min-h-screen">
+        <!-- Background Decorative Glows -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#00d4ff]/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#ffde00]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00d4ff]/10 border border-[#00d4ff]/30 text-[#001f3f] text-xs font-semibold tracking-wider uppercase">
+                    <i class="fa-solid fa-house-chimney-crack"></i> New & Old Homes - Full Setup & Repair
+                </div>
+                <h1 class="electric-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#001f3f] leading-tight">
+                    Professional Electrical Solutions For Your <span class="text-[#00d4ff]">Home</span>
+                </h1>
+                <p class="text-[#001f3f]/70 text-base sm:text-lg max-w-xl mx-auto md:mx-0 font-light leading-relaxed">
+                    From complete internal wiring of new buildings to troubleshooting, repairing, and maintaining older household electrical systems—we handle it all safely.
+                </p>
+                <div class="pt-4 flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+                    <a href="#services" class="bg-[#001f3f] hover:bg-[#00d4ff] text-white font-bold px-8 py-3.5 rounded-lg shadow-lg shadow-[#001f3f]/20 transition-all text-center">
+                        View Our Services <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#contact" class="border border-[#001f3f]/20 hover:border-[#00d4ff] hover:bg-[#001f3f]/5 text-[#001f3f] font-semibold px-8 py-3.5 rounded-lg transition-all text-center">
+                        Book a Service
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Graphic Feature Block -->
+            <div class="relative flex justify-center">
+                <div class="w-full max-w-md p-8 rounded-2xl glass-card relative border border-[#001f3f]">
+                    <div class="absolute -top-6 -right-6 w-16 h-16 bg-[#ffde00] rounded-xl flex items-center justify-center text-[#001f3f] text-2xl font-bold shadow-lg shadow-[#ffde00]/30">
+                        24/7
+                    </div>
+                    <h3 class="electric-heading text-xl font-bold text-[#001f3f] mb-4">Emergency Support</h3>
+                    <p class="text-[#001f3f]/70 text-sm mb-6">Facing a sudden short circuit or sudden power outage? Our technical support team responds quickly to protect your house.</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 text-sm text-[#001f3f]">
+                            <i class="fa-solid fa-circle-check text-[#00d4ff]"></i> House Wiring (New & Old Buildings)
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-[#001f3f]">
+                            <i class="fa-solid fa-circle-check text-[#00d4ff]"></i> Complete Household Repairs & Fault Finding
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-[#001f3f]">
+                            <i class="fa-solid fa-circle-check text-[#00d4ff]"></i> Modern Switchboards, Fans & Lights Fitting
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 relative bg-[#f8f9fa]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="electric-heading text-3xl sm:text-4xl font-bold text-[#001f3f]">Our Services</h2>
+                <div class="h-1 w-20 bg-[#00d4ff] mx-auto rounded-full"></div>
+                <p class="text-[#001f3f]/70 font-light">Every minor or major household electrical job is executed with absolute precision and top-tier safety standards.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1: New House Wiring -->
+                <div class="p-8 rounded-xl glass-card flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-lg bg-[#00d4ff]/10 border border-[#00d4ff] flex items-center justify-center text-[#00d4ff] text-2xl mb-6 group-hover:bg-[#00d4ff] group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-house-medical-circle-check"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#001f3f] mb-3">New House Wiring</h3>
+                        <p class="text-[#001f3f]/70 text-sm leading-relaxed">Complete structural pipe mapping, concealed wall layouts, wire feeding, and secure main distribution board deployment for newly constructed residential properties.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Old House Rewiring & Repairing -->
+                <div class="p-8 rounded-xl glass-card flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-lg bg-[#ffde00]/20 border border-[#ffde00] flex items-center justify-center text-[#ffde00] text-2xl mb-6 group-hover:bg-[#ffde00] group-hover:text-[#001f3f] transition-all duration-300">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#001f3f] mb-3">Old House Repairing</h3>
+                        <p class="text-[#001f3f]/70 text-sm leading-relaxed">Upgrading damaged or aging old wires, resolving frequent load tripping issues, fixing short circuits, and maintaining stable current flow across the property.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: General Electrical Fittings -->
+                <div class="p-8 rounded-xl glass-card flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-lg bg-[#001f3f]/10 border border-[#001f3f] flex items-center justify-center text-[#001f3f] text-2xl mb-6 group-hover:bg-[#001f3f] group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-plug"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#001f3f] mb-3">A to Z Home Fittings</h3>
+                        <p class="text-[#001f3f]/70 text-sm leading-relaxed">Seamless installation of modern modular switches, distribution boards, decorative lighting, ceiling fans, heavy appliance points (AC/Geyser), and earthing setups.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h2 class="electric-heading text-3xl sm:text-4xl font-bold text-[#001f3f]">Why Choose Voltmax Electricals?</h2>
+                    <p class="text-[#001f3f]/70 font-light leading-relaxed">
+                        Domestic electrical errors can lead to major damage or fire hazards. At Voltmax, we strictly execute proper load calculations and use authentic structural components to keep your home and family completely secure.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 pt-4">
+                        <div class="p-4 border-l-2 border-[#00d4ff] bg-[#00d4ff]/5 rounded-r-lg">
+                            <h4 class="font-bold text-[#001f3f] text-lg">Safety Certified</h4>
+                            <p class="text-xs text-[#001f3f]/70 mt-1">High insulation protection protocols to prevent current leakage.</p>
+                        </div>
+                        <div class="p-4 border-l-2 border-[#ffde00] bg-[#ffde00]/5 rounded-r-lg">
+                            <h4 class="font-bold text-[#001f3f] text-lg">Fair Pricing</h4>
+                            <p class="text-xs text-[#001f3f]/70 mt-1">Transparent estimates with absolutely zero hidden costs or fees.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-[#001f3f] p-8 rounded-2xl border border-[#001f3f] shadow-xl text-center">
+                    <div class="text-6xl font-extrabold text-[#00d4ff] electric-heading mb-2">100%</div>
+                    <div class="text-white font-medium text-lg mb-4">Protection & Satisfaction Guarantee</div>
+                    <p class="text-white/70 text-sm max-w-sm mx-auto">We verify every individual loop and switch terminal point before hand-over so that you can live without worrying.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Consultation Section -->
+    <section id="contact" class="py-24 relative bg-[#f8f9fa] border-t border-[#001f3f]/10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-4">
+                <h2 class="electric-heading text-3xl font-bold text-[#001f3f]">Book Your Household Service</h2>
+                <p class="text-[#001f3f]/70 text-sm">Fill in the required information below, and our team will get back to you immediately.</p>
+            </div>
+
+            <!-- Form with WhatsApp Integration -->
+            <form id="contactForm" class="p-8 sm:p-10 rounded-2xl glass-card space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-[#001f3f]/60 mb-2">Your Name</label>
+                        <input type="text" id="custName" required class="w-full bg-white border border-[#001f3f] rounded-lg px-4 py-3 text-[#001f3f] focus:outline-none focus:border-[#00d4ff] transition-colors" placeholder="Enter name...">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-[#001f3f]/60 mb-2">Mobile Number</label>
+                        <input type="tel" id="custPhone" required class="w-full bg-white border border-[#001f3f] rounded-lg px-4 py-3 text-[#001f3f] focus:outline-none focus:border-[#00d4ff] transition-colors" placeholder="Phone number...">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-[#001f3f]/60 mb-2">Service Required</label>
+                    <select id="custService" class="w-full bg-white border border-[#001f3f] rounded-lg px-4 py-3 text-[#001f3f] focus:outline-none focus:border-[#00d4ff] transition-colors">
+                        <option>New Construction House Wiring</option>
+                        <option>Old Property Rewiring / Main Restoration</option>
+                        <option>Modular Switch, Appliance & Fitting Job</option>
+                        <option>Emergency Fault Finding & Repairs</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-[#001f3f]/60 mb-2">Message or Site Address (Optional)</label>
+                    <textarea id="custMessage" style="height: 120px;" class="w-full bg-white border border-[#001f3f] rounded-lg px-4 py-3 text-[#001f3f] focus:outline-none focus:border-[#00d4ff] transition-colors" placeholder="Briefly describe your requirement or mention your address..."></textarea>
+                </div>
+                <button type="submit" class="w-full bg-[#00d4ff] hover:bg-[#001f3f] text-[#001f3f] hover:text-white font-bold py-4 rounded-lg shadow-lg transition-all tracking-wide uppercase text-sm">
+                    Submit Requirement <i class="fa-solid fa-paper-plane ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#001f3f] py-8 text-center text-sm text-white/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
+            <p>&copy; 2026 <span class="text-[#00d4ff] font-semibold">VOLTMAX ELECTRICALS</span>. All Rights Reserved.</p>
+            <p class="text-xs text-white/50">Secure, Tested, and Sustainable Domestic Solutions.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+
+        // WhatsApp Form Handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const service = document.getElementById('custService').value;
+            const message = document.getElementById('custMessage').value;
+            
+            const whatsappNumber = "7846986313"; // Yahan apna WhatsApp number dalein
+            const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+                "New Requirement:\n\nName: " + name + 
+                "\nPhone: " + phone + 
+                "\nService: " + service + 
+                "\nMessage: " + message
+            )}`;
+            
+            window.open(url, '_blank');
+        });
+    </script>
+</body>
+</html>
